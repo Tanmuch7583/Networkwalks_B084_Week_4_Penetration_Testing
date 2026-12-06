@@ -15,8 +15,8 @@
 <table align="center" width="85%">
 <tr><th align="left">FIELD</th><th align="left">DETAIL</th></tr>
 <tr><td><strong>Prepared for</strong></td><td>Mediroza General Hospital</td></tr>
-<tr><td><strong>Prepared by</strong></td><td>[Your Full Name]</td></tr>
-<tr><td><strong>Programme/Batch</strong></td><td>B083 – NetworkWalks Cybersecurity Training</td></tr>
+<tr><td><strong>Prepared by</strong></td><td>Tanaka Mushedhe</td></tr>
+<tr><td><strong>Programme/Batch</strong></td><td>B084 – NetworkWalks Cybersecurity Training</td></tr>
 <tr><td><strong>Engagement type</strong></td><td>Black-box penetration test</td></tr>
 <tr><td><strong>Target</strong></td><td><code>https://medirozahospital.com</code></td></tr>
 <tr><td><strong>Engagement duration</strong></td><td>5 days</td></tr>
@@ -48,8 +48,8 @@
 | :--- | :--- |
 | **Project** | Penetration Testing Project – Mediroza General Hospital |
 | **Client / Target Owner** | Mediroza General Hospital (Simulated via NetworkWalks) |
-| **Authorised Tester** | [Your Full Name] |
-| **Programme / Batch** | Batch B083 – Week 4 Penetration Testing Project |
+| **Authorised Tester** | [Tanaka Mushedhe] |
+| **Programme / Batch** | Batch B084 – Week 4 Penetration Testing Project |
 | **Engagement Window** | 5 Days (Black-Box Assessment) |
 
 A five-day black-box penetration test was conducted against the public-facing **Mediroza General Hospital** web application and patient portal (`https://medirozahospital.com`) from the perspective of an unauthenticated external attacker.
@@ -116,7 +116,6 @@ Combining an unauthenticated SQL injection bypass on a medical portal with publi
 
 ## 🧪 3. Findings and Proof of Exploitation
 
-> **Note on Evidence:** Upload your screenshots into an `evidence/` folder in this repository using the filenames referenced below.
 
 ### 3.1 Milestone 1 – Initial Access
 
@@ -128,7 +127,7 @@ Inspecting `https://medirozahospital.com/robots.txt` revealed three disallowed p
 * `/staff/`
 * `/old/`
 
-![robots.txt Disclosure](evidence/01_robots_txt.png)
+![robots.txt Disclosure](screenshots/robotstxt_M1.png)
 *Figure 1: `robots.txt` disclosing `/patient/`, `/staff/`, and `/old/` directories.*
 
 ---
@@ -140,7 +139,7 @@ Navigating to `/patient/login.php` revealed a Patient Portal login form that ret
 
 | Invalid Username Response | Valid Username Response |
 | :---: | :---: |
-| ![Username Not Found](evidence/02_username_enum.png) | ![Incorrect Password](evidence/03_password_enum.png) |
+| ![Username Not Found](screenshots/username.png) | ![Incorrect Password](screenshots/password.png) |
 
 *Figures 2 & 3: Distinct authentication error responses enabling username enumeration.*
 
@@ -150,12 +149,15 @@ Navigating to `/patient/login.php` revealed a Patient Portal login form that ret
 * **Vulnerable Endpoint:** `https://medirozahospital.com/patient/login.php`
 * **Root Cause:** User input in the login form is concatenated directly into SQL queries without parameterization or prepared statements.
 * **Exploitation:** Injecting a boolean SQL payload (`' OR 1=1-- -`) forced the authentication query to evaluate as `TRUE`, bypassing credential verification and redirecting directly to `/patient/portal.php`.
+
+![SQL Injection](screenshots/sql_inject.png)
+
 * **Retrieved Files:**
   1. `Pathology Report - S. Dlamini` (`Lab Ref LR-2024-1187` | `2024-11-04`)
   2. `Pathology Report - P. Reddy` (`Lab Ref LR-2024-1192` | `2024-11-05`)
   3. `Pathology Report - E. Thompson` (`Lab Ref LR-2024-1205` | `2024-11-06`)
 
-![Patient Portal Access](evidence/04_portal_access.png)
+![Patient Portal Access](screenshots/lap_report.png)
 *Figure 4: Unauthorized access to `/patient/portal.php` displaying the three encrypted patient pathology reports.*
 
 ---
@@ -173,14 +175,14 @@ All three downloaded PDFs were encrypted using **PDF Revision 3 (128-bit)** pass
 
 | Password Prompt | Hash Extraction | Password Cracked |
 | :---: | :---: | :---: |
-| ![PDF Locked](evidence/05_pdf_locked.png) | ![Hash Extraction](evidence/06_hash_calculator.png) | ![Password Cracked](evidence/07_password_crack.png) |
+| ![PDF Locked](screenshots/pdf1_locked.png) | ![Hash Extraction](screenshots/hash_calculator.png) | ![Password Cracked](screenshots/password_crack.png) |
 
 *Figures 5, 6 & 7: Extracting the 128-bit PDF hash and cracking the document password (`123456`).*
 
 #### 3.2.2 📂 Recovered Medical Report Contents
 Unlocking the documents exposed sensitive Protected Health Information (PHI), including full patient names, Patient IDs (`MG-P-10231`), dates of birth, referring physicians (`Dr. Anita Naicker`), and complete laboratory test panels.
 
-![Unlocked Report](evidence/08_pdf1_unlocked.png)
+![Unlocked Report](screenshots/pdf1_open.png)
 *Figure 8: Decrypted pathology laboratory report confirming full access to patient medical records (sensitive PII redacted for public portfolio).*
 
 ---
@@ -199,7 +201,7 @@ Creator  : Mediroza CMS 1.4.2
 Producer : Mediroza Lab Reporting Module
 ```
 
-![ExifTool Metadata](evidence/09_exiftool_metadata.png)
+![ExifTool Metadata](screenshots/exiftool.png)
 *Figure 9: ExifTool output on `report3.pdf` disclosing author `j.malik` and the `/old` backup note.*
 
 ---
@@ -314,9 +316,9 @@ This report was produced solely for educational and authorized penetration testi
 
 **🎓 NETWORKWALKS CYBER ACADEMY**
 
-**BATCH B083 – PENETRATION TESTING PROJECT (WEEK 4)**
+**BATCH B084 – PENETRATION TESTING PROJECT (WEEK 4)**
 
-*Prepared by [Your Full Name] | December 2026*
+*Prepared by [Tanaka Mushedhe] | December 2026*
 
 **🛡️ END OF REPORT**
 
