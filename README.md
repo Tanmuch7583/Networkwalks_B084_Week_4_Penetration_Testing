@@ -48,7 +48,7 @@
 | :--- | :--- |
 | **Project** | Penetration Testing Project – Mediroza General Hospital |
 | **Client / Target Owner** | Mediroza General Hospital (Simulated via NetworkWalks) |
-| **Authorised Tester** | [Tanaka Mushedhe] |
+| **Authorised Tester** | Tanaka Mushedhe |
 | **Programme / Batch** | Batch B084 – Week 4 Penetration Testing Project |
 | **Engagement Window** | 5 Days (Black-Box Assessment) |
 
@@ -318,7 +318,7 @@ This report was produced solely for educational and authorized penetration testi
 
 **BATCH B084 – PENETRATION TESTING PROJECT (WEEK 4)**
 
-*Prepared by [Tanaka Mushedhe] | December 2026*
+*Prepared by Tanaka Mushedhe | December 2026*
 
 **🛡️ END OF REPORT**
 
